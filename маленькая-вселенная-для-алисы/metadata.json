@@ -1,0 +1,6 @@
+{
+  "name": "Маленькая Вселенная для Алисы",
+  "description": "Интерактивное зимнее путешествие, рождественская деревня и персональный новогодний подарок для Алисы.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-hand: "Marck Script", "Cormorant Garamond", cursive;
+
+  --color-midnight-950: #060913;
+  --color-midnight-900: #0b1124;
+  --color-midnight-800: #131c36;
+  --color-midnight-700: #1d294a;
+  --color-gold-300: #f3dfb3;
+  --color-gold-400: #e2c27d;
+  --color-gold-500: #c9a259;
+  --color-lavender-300: #d5ccf0;
+  --color-lavender-400: #b2a3dd;
+  --color-rose-soft: #ecc7d2;
+  --color-snow-50: #faf9f6;
+  --color-frost-200: #dce6f4;
+}
+
+:root {
+  --bg-canvas: #f2f4f8;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-elevated: rgba(248, 250, 255, 0.96);
+  --border-subtle: rgba(28, 38, 68, 0.12);
+  --text-primary: #141c33;
+  --text-secondary: #3f4b6e;
+  --text-muted: #5d6a8d;
+  --accent-gold: #9a7028;
+  --accent-gold-soft: rgba(154, 112, 40, 0.14);
+}
+
+.dark {
+  --bg-canvas: #070b17;
+  --bg-surface: rgba(13, 20, 41, 0.84);
+  --bg-elevated: rgba(19, 28, 54, 0.94);
+  --border-subtle: rgba(220, 230, 244, 0.12);
+  --text-primary: #f6f4ef;
+  --text-secondary: #d4dce9;
+  --text-muted: #98a6c4;
+  --accent-gold: #e2c27d;
+  --accent-gold-soft: rgba(226, 194, 125, 0.14);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Custom animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes shimmerGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(226, 194, 125, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(226, 194, 125, 0.7));
+  }
+}
+
+@keyframes auroraShift {
+  0%, 100% {
+    transform: translateX(-4%) skewX(-6deg) scaleY(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translateX(4%) skewX(4deg) scaleY(1.08);
+    opacity: 0.78;
+  }
+}
+
+@keyframes butterflyDrift {
+  0% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate(18px, -16px) rotate(6deg);
+  }
+  50% {
+    transform: translate(34px, -6px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(14px, 12px) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-10deg) translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes lanternRise {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-14px) translateX(6px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scaleX(1.35);
+  }
+}
+
+@keyframes shootStar {
+  0% {
+    opacity: 0;
+    transform: translate(-120px, -60px) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(380px, 190px) scale(1.1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 7s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-shimmer-glow {
+  animation: shimmerGlow 4s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: auroraShift 12s ease-in-out infinite;
+}
+
+.animate-butterfly {
+  animation: butterflyDrift 14s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-flip {
+  animation: pageFlipIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-lantern {
+  animation: lanternRise 8s ease-in-out infinite;
+}
+
+.animate-steam {
+  animation: steamRise 3s ease-out infinite;
+}
+
+.animate-shoot-star {
+  animation: shootStar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-subtle,
+  .animate-twinkle,
+  .animate-shimmer-glow,
+  .animate-aurora,
+  .animate-butterfly,
+  .animate-lantern,
+  .animate-steam,
+  .animate-shoot-star,
+  .animate-fade-in-up,
+  .animate-page-flip {
+    animation: none !important;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(160, 174, 200, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 194, 125, 0.52);
+}
